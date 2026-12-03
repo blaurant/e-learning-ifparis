@@ -76,6 +76,7 @@ canvas#sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:no
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
 .pupil{transform:translate(var(--px,0px),var(--py,0px));transition:transform .2s}
 .turn{transform-box:fill-box;transform-origin:50% 50%;animation:turn 6s linear infinite}
+.turn.rev{animation-direction:reverse;animation-duration:4s}
 @keyframes turn{to{transform:rotate(360deg)}}
 .twinkle{transform-box:fill-box;transform-origin:50% 50%;animation:tw 1.6s ease-in-out infinite alternate}
 @keyframes tw{from{transform:scale(.7);opacity:.6}}
@@ -205,32 +206,157 @@ dialog button{margin-top:8px;padding:11px 20px;border-radius:99px;background:var
   var calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
   var INK = "#071d24";
 
-  /* ---------- Fabrique de personnages ---------- */
-  var uid = 0;
-  function guy(o) {
-    var c = o.c, d = o.d || "#0c2c36", one = o.eye === 1, a = o.acc || "", s = o.s || 1, delay = (-(uid++ * .7) % 3.2).toFixed(1);
-    var g = '<g transform="translate(' + o.x + "," + o.y + ") scale(" + (o.flip ? -s : s) + "," + s + ')"><g class="bob" style="animation-delay:' + delay + 's">';
-    if (a === "pack") g += '<rect x="-56" y="-78" width="30" height="52" rx="10" fill="' + d + '"/><rect x="-52" y="-58" width="14" height="6" rx="3" fill="#ffd9a0"/>';
-    g += '<ellipse class="foot a" cx="-16" cy="0" rx="13" ry="6.5" fill="' + d + '"/><ellipse class="foot b" cx="16" cy="0" rx="13" ry="6.5" fill="' + d + '"/>';
-    g += '<path d="M-38,-46 q-18,8 -18,26" fill="none" stroke="' + c + '" stroke-width="10" stroke-linecap="round"/>';
-    g += o.wave ? '<path d="M38,-52 q20,-10 22,-34" fill="none" stroke="' + c + '" stroke-width="10" stroke-linecap="round"/>'
-                : '<path d="M38,-46 q18,8 18,26" fill="none" stroke="' + c + '" stroke-width="10" stroke-linecap="round"/>';
-    g += '<path d="M-40,-10 C-48,-62 -30,-106 0,-106 C30,-106 48,-62 40,-10 C38,2 -38,2 -40,-10Z" fill="' + c + '"/>';
-    g += '<ellipse cx="-16" cy="-84" rx="8" ry="14" fill="#fff" opacity=".22" transform="rotate(18 -16 -84)"/>';
-    g += '<g class="lids" style="animation-delay:' + (delay * 1.7) + 's">';
-    if (one) g += '<circle cx="2" cy="-66" r="19" fill="#fff"/><circle class="pupil" cx="4" cy="-66" r="9" fill="' + INK + '"/>';
-    else g += '<circle cx="-12" cy="-66" r="11.5" fill="#fff"/><circle cx="16" cy="-66" r="11.5" fill="#fff"/><circle class="pupil" cx="-10" cy="-66" r="5.5" fill="' + INK + '"/><circle class="pupil" cx="18" cy="-66" r="5.5" fill="' + INK + '"/>';
-    g += "</g>";
-    g += o.open ? '<ellipse cx="3" cy="-38" rx="7" ry="8" fill="' + INK + '"/>' : '<path d="M-7,-42 Q3,-32 13,-42" fill="none" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>';
-    if (a === "glasses") g += '<g fill="none" stroke="' + INK + '" stroke-width="4"><circle cx="-12" cy="-66" r="15"/><circle cx="16" cy="-66" r="15"/><path d="M-27,-68 l-12,-4 M31,-68 l10,-4"/></g>';
-    if (a === "scope") g += '<g transform="rotate(-18 20 -66)"><rect x="10" y="-80" width="52" height="24" rx="6" fill="#ffd9a0"/><rect x="58" y="-85" width="14" height="34" rx="4" fill="#ffa536"/></g>';
-    if (a === "gear") g += '<g class="turn"><circle cx="0" cy="-130" r="13" fill="none" stroke="#ffd9a0" stroke-width="9" stroke-dasharray="7 6.6"/><circle cx="0" cy="-130" r="8" fill="none" stroke="#ffd9a0" stroke-width="4"/></g>';
-    if (a === "spark") g += '<path d="M0,-106 v-14" stroke="' + d + '" stroke-width="4"/><path class="twinkle" d="M0,-152 l6,14 14,4 -14,5 -6,14 -6,-14 -14,-5 14,-4z" fill="#fff3d6"/>';
-    if (a === "sprout") g += '<path d="M0,-106 q-2,-14 -14,-18 M0,-106 q4,-12 14,-12" fill="none" stroke="' + d + '" stroke-width="4" stroke-linecap="round"/>';
+  /* ---------- Fabrique de personnages (ceux de la planche) ----------
+     Cinq galets, un par geste mental, et l'explorateur pour « Vous ».
+     G(qui, { x, y, s, flip, ex, fx }) : ex = nom d'une expression, fx = afficher ce qui flotte autour de la tête. */
+  var CREAM = "#ffd9a0", uid = 0;
+  var COL = { att: ["#5fc2d6", "#1d5566"], mem: ["#ffa536", "#a9541a"], com: ["#b9a7ff", "#4a3a9c"], ref: ["#d8f26a", "#5d7a16"], ima: ["#ff8fa3", "#a8324b"], you: ["#ffd9a0", "#a9661a"] };
+  var r1 = function (n) { return Math.round(n * 10) / 10; };
+  function star(cx, cy, R, r, n) { var p = []; for (var i = 0; i < n * 2; i++) { var a = Math.PI * i / n - Math.PI / 2, q = i % 2 ? r : R; p.push(r1(cx + q * Math.cos(a)) + "," + r1(cy + q * Math.sin(a))); } return p.join(" "); }
+  function spark(x, y, s) { return `<path class="twinkle" d="M${x},${y - s} l${s * .3},${s * .7} ${s * .7},${s * .3} -${s * .7},${s * .3} -${s * .3},${s * .7} -${s * .3},-${s * .7} -${s * .7},-${s * .3} ${s * .7},-${s * .3}z" fill="#fff3d6"/>`; }
+
+  var EX = {
+    neutre: { L: "open", R: "open", p: [.15, 0], mouth: "smile" },
+    attention: { L: "wide", R: "wide", p: [0, 0], brow: { a: 0, dy: -5 }, mouth: "small", fx: "alert" },
+    concentration: { L: "squint", R: "squint", p: [0, .1], brow: { a: 15, dy: 3 }, mouth: "tongue", fx: "focus" },
+    reflexion: { L: "open", R: "open", p: [.8, -.8], brow: { a: 6, dy: 1, aR: -12, dyR: -5 }, mouth: "skew", fx: "dots", arms: "chin" },
+    evocation: { L: "closed", R: "closed", p: [0, 0], brow: { a: -5, dy: -2 }, mouth: "soft", fx: "cloud" },
+    imagination: { L: "dream", R: "dream", p: [-.3, -.6], brow: { a: -10, dy: -5 }, mouth: "smile", fx: "sparkles", arms: "open" },
+    declic: { L: "wide", R: "wide", p: [0, -.4], brow: { a: -12, dy: -7 }, mouth: "oh", fx: "bulb", arms: "point" },
+    rememoration: { L: "squint", R: "squint", p: [-.9, -.3], brow: { a: -6, dy: -3 }, mouth: "flat", fx: "rewind" },
+    doute: { L: "open", R: "open", p: [-.6, .1], brow: { a: 10, dy: 0, aR: -14, dyR: -6 }, mouth: "wavy", fx: "q" },
+    curiosite: { L: "wide", R: "open", p: [.7, .2], brow: { a: -6, dy: -4 }, mouth: "small", tilt: 8 },
+    reussite: { L: "happy", R: "happy", p: [0, 0], brow: { a: -8, dy: -4 }, mouth: "grin", fx: "confetti", arms: "up" },
+    emerveillement: { L: "star", R: "star", p: [0, -.2], brow: { a: -12, dy: -7 }, mouth: "oh", fx: "sparkles", arms: "open" },
+    enroute: { L: "open", R: "open", p: [.8, 0], brow: { a: 10, dy: 1 }, mouth: "grin", arms: "point" },
+    ecoute: { L: "open", R: "open", p: [.9, -.1], brow: { a: -7, dy: -4 }, mouth: "soft", tilt: -7 }
+  };
+
+  function eye(cx, cy, r, type, p) {
+    var px = r1(cx + p[0] * r * .38), py = r1(cy + p[1] * r * .38), ln = `fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"`;
+    if (type === "closed") return `<path d="M${cx - r * .85},${cy - 1} q${r * .85},${r * .75} ${r * 1.7},0" ${ln}/>`;
+    if (type === "happy") return `<path d="M${cx - r * .85},${cy + r * .3} q${r * .85},${-r} ${r * 1.7},0" ${ln}/>`;
+    if (type === "squint") return `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r * .52}" fill="#fff"/><circle cx="${px}" cy="${cy}" r="${r * .42}" fill="${INK}"/><path d="M${cx - r},${cy - r * .42} q${r},${-r * .25} ${r * 2},0" ${ln}/>`;
+    if (type === "wide") return `<circle cx="${cx}" cy="${cy}" r="${r * 1.12}" fill="#fff"/><g class="pupil"><circle cx="${px}" cy="${py}" r="${r * .36}" fill="${INK}"/><circle cx="${px - r * .12}" cy="${py - r * .14}" r="${r * .1}" fill="#fff"/></g>`;
+    if (type === "star") return `<circle cx="${cx}" cy="${cy}" r="${r * 1.08}" fill="#fff"/><polygon points="${star(px, py, r * .72, r * .3, 5)}" fill="#ffb020" stroke="#ffb020" stroke-width="1.5" stroke-linejoin="round"/>`;
+    if (type === "dream") return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff"/><circle cx="${px}" cy="${py}" r="${r * .62}" fill="${INK}"/><circle cx="${px - r * .2}" cy="${py - r * .22}" r="${r * .2}" fill="#fff"/><circle cx="${px + r * .22}" cy="${py + r * .2}" r="${r * .1}" fill="#fff"/>`;
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff"/><g class="pupil"><circle cx="${px}" cy="${py}" r="${r * .48}" fill="${INK}"/><circle cx="${px - r * .15}" cy="${py - r * .17}" r="${r * .13}" fill="#fff"/></g>`;
+  }
+  function brow(cx, cy, r, a, dy) { return `<path d="M${-r * .75},0 H${r * .75}" transform="translate(${cx},${r1(cy - r - 6 + dy)}) rotate(${a})" fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/>`; }
+  function mouth(t, y) {
+    var ln = `fill="none" stroke="${INK}" stroke-width="3.8" stroke-linecap="round"`;
+    switch (t) {
+      case "soft": return `<path d="M-5,${y + 1} Q2,${y + 6} 9,${y + 1}" ${ln}/>`;
+      case "grin": return `<path d="M-11,${y - 2} Q2,${y + 17} 15,${y - 2}Z" fill="${INK}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M-3,${y + 6} Q2,${y + 2} 8,${y + 6} Q2,${y + 11} -3,${y + 6}Z" fill="#ff8fa3"/>`;
+      case "small": return `<ellipse cx="2" cy="${y + 3}" rx="4" ry="4.6" fill="${INK}"/>`;
+      case "oh": return `<ellipse cx="2" cy="${y + 4}" rx="6.5" ry="8.5" fill="${INK}"/>`;
+      case "flat": return `<path d="M-6,${y + 3} H10" ${ln}/>`;
+      case "skew": return `<path d="M-4,${y + 5} Q5,${y + 4} 12,${y - 1}" ${ln}/>`;
+      case "wavy": return `<path d="M-8,${y + 3} q4.5,-6 9,0 t9,0" ${ln}/>`;
+      case "tongue": return `<path d="M-7,${y + 2} Q2,${y + 7} 11,${y + 2}" ${ln}/><ellipse cx="9" cy="${y + 7}" rx="4.2" ry="5" fill="#ff8fa3" stroke="${INK}" stroke-width="2"/>`;
+      default: return `<path d="M-8,${y} Q2,${y + 10} 12,${y}" ${ln}/>`;
+    }
+  }
+  function face(f, e, glasses, goggle) {
+    var one = f.eyes === 1, p = e.p || [0, 0], b = e.brow, s = `<g transform="translate(${f.x},${f.y}) scale(${f.s})">`;
+    var bR = b && [b.aR !== undefined ? b.aR : -b.a, b.dyR !== undefined ? b.dyR : b.dy];
+    if (one) {
+      if (goggle) {  // lunette à un verre : sangle autour de la tête, verre cerclé de métal
+        var w = r1(goggle / f.s);
+        s += `<path d="M${-w},0 H${w}" stroke="#0c2c36" stroke-width="14"/><path d="M${-w},-4 H${w}" stroke="#2f7286" stroke-width="2.5"/><circle cx="1" cy="0" r="22" fill="#eafaff" opacity=".3"/>`;
+      }
+      s += `<g class="lids">${eye(1, 0, 19, e.L, p)}</g>`;
+      if (goggle) s += `<circle cx="1" cy="0" r="24.5" fill="none" stroke="#6f858b" stroke-width="9"/><circle cx="1" cy="0" r="24.5" fill="none" stroke="#e6eef0" stroke-width="4"/><path d="M-14,-12 a20,20 0 0 1 10,-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/><circle cx="-27.5" cy="0" r="3" fill="#e6eef0"/><circle cx="29.5" cy="0" r="3" fill="#e6eef0"/>`;
+      if (b) s += brow(1, 0, goggle ? 27 : 19, bR[0], bR[1]);
+      s += mouth(e.mouth, goggle ? 37 : 30);
+    } else {
+      s += `<g class="lids">${eye(-13, 0, 11.5, e.L, p)}${eye(15, 0, 11.5, e.R, p)}</g>`;
+      if (glasses) s += `<g fill="none" stroke="${INK}" stroke-width="4"><circle cx="-13" cy="0" r="15.5"/><circle cx="15" cy="0" r="15.5"/><path d="M-28.5,-2 l-11,-4 M30.5,-2 l10,-4"/></g>`;
+      if (b) s += brow(-13, 0, glasses ? 15.5 : 11.5, b.a, b.dy) + brow(15, 0, glasses ? 15.5 : 11.5, bR[0], bR[1]);
+      s += mouth(e.mouth, 24);
+    }
+    return s + "</g>";
+  }
+  function halo(name, top, f) {
+    var ln = `fill="none" stroke="${CREAM}" stroke-width="4" stroke-linecap="round"`;
+    switch (name) {
+      case "alert": return `<path d="M-16,${top - 8} l-7,-13 M0,${top - 11} v-15 M16,${top - 8} l7,-13" ${ln}/>`;
+      case "focus": return `<path d="M-66,${f.y - 12} l13,5 M-68,${f.y + 2} h14 M-66,${f.y + 16} l13,-5 M66,${f.y - 12} l-13,5 M68,${f.y + 2} h-14 M66,${f.y + 16} l-13,-5" ${ln}/>`;
+      case "dots": return `<g fill="${CREAM}"><circle cx="30" cy="${top - 6}" r="4"/><circle cx="41" cy="${top - 20}" r="6.5"/><circle cx="56" cy="${top - 40}" r="10"/></g>`;
+      case "cloud": return `<g fill="${CREAM}"><circle cx="24" cy="${top - 4}" r="3.5"/><circle cx="31" cy="${top - 14}" r="5"/><ellipse cx="42" cy="${top - 40}" rx="27" ry="18"/><circle cx="24" cy="${top - 34}" r="12"/><circle cx="58" cy="${top - 34}" r="13"/><circle cx="42" cy="${top - 52}" r="13"/></g><circle cx="31" cy="${top - 38}" r="7" fill="#ff8fa3"/><path d="M42,${top - 31} l8,-15 8,15z" fill="#b9a7ff"/>`;
+      case "sparkles": return spark(-36, top - 8, 9) + spark(32, top - 22, 12) + spark(2, top - 36, 8);
+      case "bulb": return `<path d="M-22,${top - 30} l-11,-5 M22,${top - 30} l11,-5 M0,${top - 50} v-12 M-15,${top - 44} l-8,-9 M15,${top - 44} l8,-9" ${ln}/><circle cx="0" cy="${top - 28}" r="13" fill="#ffd24a"/><rect x="-6" y="${top - 17}" width="12" height="9" rx="2.5" fill="${CREAM}"/>`;
+      case "rewind": return `<path d="M52,${top - 22} a15,15 0 1 1 -8,-13" ${ln}/><path d="M38,${top - 44} l8,9 -12,3z" fill="${CREAM}"/>`;
+      case "q": return `<text x="36" y="${top - 6}" font-size="46" font-style="italic" fill="${CREAM}">?</text>`;
+      case "confetti": return `<rect x="-40" y="${top - 22}" width="9" height="5" rx="2" fill="#5fc2d6" transform="rotate(-25 -36 ${top - 20})"/><rect x="30" y="${top - 30}" width="9" height="5" rx="2" fill="#d8f26a" transform="rotate(30 34 ${top - 28})"/><circle cx="-14" cy="${top - 34}" r="4" fill="#ff8fa3"/><circle cx="14" cy="${top - 16}" r="3.5" fill="#b9a7ff"/><path d="M0,${top - 26} l4,-9 4,9z" fill="#ffa536"/>` + spark(46, top - 8, 7);
+    }
+    return "";
+  }
+  function accessory(kind, d) {
+    var f = d.face, o = { front: "", head: "", lift: 0 };
+    if (kind === "lunette") o.goggle = true;
+    if (kind === "lunettes") o.glasses = true;
+    if (kind === "banane") {  // poche en croissant, zip, boucle : portée décalée sur un côté
+      var by = r1(Math.min(-20, f.y + 46 * f.s)), w = d.belly || d.sh[0], ox = r1(w * .26);
+      o.front = `<path d="M-${w},${by - 6} Q0,${by + 7} ${w},${by - 3}" fill="none" stroke="${INK}" stroke-width="6.5" stroke-linecap="round"/>` +
+        `<rect x="${-ox - 15}" y="${by - 7}" width="11" height="11" rx="2.5" fill="${CREAM}" stroke="${INK}" stroke-width="2.2" transform="rotate(8 ${-ox - 10} ${by - 2})"/>` +
+        `<g transform="translate(${ox},${by}) rotate(-7)"><path d="M-25,-5 Q0,-11 25,-5 Q32,9 16,15 Q0,20 -16,15 Q-32,9 -25,-5Z" fill="#5fc2d6" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>` +
+        `<path d="M-21,5 Q0,13 21,5" fill="none" stroke="#1d5566" stroke-width="2.2" stroke-linecap="round" opacity=".7"/><path d="M-19,-1 Q0,-6 19,-1" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1.5 3.6"/>` +
+        `<rect x="17" y="-3" width="5" height="9" rx="2" fill="${CREAM}" stroke="${INK}" stroke-width="1.6"/></g>`;
+    }
+    if (kind === "engrenages") {
+      o.head = `<g class="turn"><circle cx="-6" cy="${d.top - 22}" r="12.5" fill="none" stroke="${CREAM}" stroke-width="9" stroke-dasharray="6.6 6.5"/><circle cx="-6" cy="${d.top - 22}" r="7.5" fill="none" stroke="${CREAM}" stroke-width="4"/></g>` +
+        `<g class="turn rev"><circle cx="17" cy="${d.top - 9}" r="6.5" fill="none" stroke="#ffa536" stroke-width="6" stroke-dasharray="4.4 4.1"/></g>`;
+      o.lift = 42;
+    }
+    if (kind === "etoile") {
+      var x = d.tip || 0;
+      o.head = `<path d="M${x},${d.top + 3} q-3,-10 1,-18" fill="none" stroke="${d.col[1]}" stroke-width="4" stroke-linecap="round"/><polygon class="twinkle" points="${star(x + 1, d.top - 28, 15, 6.5, 5)}" fill="#fff3d6" stroke="#fff3d6" stroke-width="3" stroke-linejoin="round"/>`;
+      o.lift = 46;
+    }
+    return o;
+  }
+  var shine = function (x, y) { return `<ellipse cx="${x}" cy="${y}" rx="8" ry="14" fill="#fff" opacity=".22" transform="rotate(18 ${x} ${y})"/>`; };
+  var blob = function (path, sx, sy) { return function (c) { return `<path d="${path}" fill="${c}"/>` + shine(sx, sy); }; };
+  var WHO = {
+    att: { body: blob("M-31,-8 C-38,-70 -27,-130 0,-130 C27,-130 38,-70 31,-8 C29,3 -29,3 -31,-8Z", -13, -108), face: { x: 0, y: -92, s: 1, eyes: 1 }, sh: [30, -52], top: -130, strap: 31, acc: "lunette" },
+    mem: { body: blob("M-49,-10 C-59,-56 -41,-104 0,-104 C41,-104 59,-56 49,-10 C47,3 -47,3 -49,-10Z", -22, -84), face: { x: 0, y: -72, s: .92, eyes: 2 }, sh: [50, -48], belly: 52, top: -104, acc: "banane" },
+    com: { body: blob("M-45,-10 C-54,-48 -30,-114 0,-114 C30,-114 54,-48 45,-10 C43,3 -43,3 -45,-10Z", -15, -94), face: { x: 0, y: -74, s: 1, eyes: 2 }, sh: [43, -46], top: -114, acc: "lunettes" },
+    ref: { body: blob("M-41,-6 V-84 Q-41,-108 -18,-108 H18 Q41,-108 41,-84 V-6 Q41,3 30,3 H-30 Q-41,3 -41,-6Z", -24, -86), face: { x: 0, y: -70, s: 1, eyes: 2 }, sh: [41, -50], top: -108, acc: "engrenages" },
+    ima: { body: blob("M-39,-10 C-51,-58 -27,-86 -7,-128 C2,-98 49,-62 39,-10 C37,3 -37,3 -39,-10Z", -18, -70), face: { x: 2, y: -58, s: .95, eyes: 2 }, sh: [38, -40], top: -128, tip: -7, acc: "etoile" },
+    you: {  // l'explorateur : chapeau, foulard, sacoche en bandoulière d'où dépasse une carte
+      back: function () { return `<ellipse cx="0" cy="-116" rx="45" ry="9" fill="#a9661a"/>`; },
+      body: function (c) { return `<path d="M-27,-6 C-33,-38 -24,-66 0,-66 C24,-66 33,-38 27,-6 C25,3 -25,3 -27,-6Z" fill="${c}"/><circle cx="0" cy="-90" r="31" fill="${c}"/>` + shine(-13, -103); },
+      over: function () {
+        return `<path d="M-22,-60 L23,-20" stroke="#a9541a" stroke-width="5.5" stroke-linecap="round"/><path d="M18,-44 l9,-14 7,5 -6,13z" fill="#fff3d6" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><rect x="8" y="-38" width="27" height="22" rx="6" fill="#ffa536" stroke="${INK}" stroke-width="3"/><path d="M8,-30 H35" stroke="${INK}" stroke-width="2.5"/><circle cx="21.5" cy="-27" r="2.6" fill="#fff3d6" stroke="${INK}" stroke-width="1.5"/>` +
+          `<path d="M-20,-64 Q0,-54 20,-64 L4,-46 Q0,-42 -4,-46Z" fill="#d8f26a"/>` +
+          `<path d="M-26,-116 Q-27,-146 0,-146 Q27,-146 26,-116 Q0,-108 -26,-116Z" fill="#c98a3c"/><path d="M-26,-121 Q0,-113 26,-121" fill="none" stroke="${INK}" stroke-width="5.5"/><path d="M-44,-116 Q0,-102 44,-116" fill="none" stroke="#a9661a" stroke-width="7" stroke-linecap="round"/><path d="M17,-124 l9,-16 3,13z" fill="#ff8fa3"/>`;
+      },
+      face: { x: 0, y: -86, s: .76, eyes: 2 }, sh: [26, -44], top: -150 }
+  };
+  Object.keys(WHO).forEach(function (k) { WHO[k].col = COL[k]; });
+
+  function G(k, o) {
+    var d = WHO[k], e = EX[o.ex || "neutre"], c = d.col[0], dk = d.col[1], f = d.face, sx = d.sh[0], sy = d.sh[1], s = o.s || 1;
+    var acc = accessory(d.acc, d), pose = e.arms || "down";
+    var arm = function (p) { return `<path d="${p}" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round"/>`; };
+    var L = `M-${sx},${sy} q-16,8 -16,26`;
+    var A = {
+      down: [L, `M${sx},${sy} q16,8 16,26`],
+      up: [`M-${sx},${sy} q-18,-8 -22,-34`, `M${sx},${sy} q18,-8 22,-34`],
+      open: [`M-${sx},${sy} q-20,-2 -28,-16`, `M${sx},${sy} q20,-2 28,-16`],
+      point: [L, `M${sx},${sy} q20,-10 22,-40`],
+      chin: [L, `M${sx},${sy} Q${sx + 18},${sy + 26} ${r1(f.x + 16 * f.s)},${r1(f.y + 40 * f.s)}`]
+    }[pose];
+    var g = `<g transform="translate(${o.x},${o.y}) scale(${o.flip ? -s : s},${s}) rotate(${e.tilt || 0})"><g class="bob" style="animation-delay:${(-(uid++ * .53) % 3.2).toFixed(2)}s">`;
+    g += d.back ? d.back(c, dk) : "";
+    g += `<ellipse class="foot a" cx="-15" cy="0" rx="13" ry="6.5" fill="${dk}"/><ellipse class="foot b" cx="15" cy="0" rx="13" ry="6.5" fill="${dk}"/>`;
+    g += arm(A[0]) + (pose === "chin" ? "" : arm(A[1]));
+    g += d.body(c, dk) + (d.over ? d.over(c, dk) : "") + acc.front + face(f, e, acc.glasses, acc.goggle && d.strap);
+    if (pose === "chin") g += arm(A[1]);
+    g += acc.head + (o.fx && e.fx ? halo(e.fx, d.top - acc.lift, f) : "");
     return g + "</g></g>";
   }
-  var COL = { teal: ["#5fc2d6", "#1d5566"], orange: ["#ffa536", "#a9541a"], pink: ["#ff8fa3", "#a8324b"], lilac: ["#b9a7ff", "#4a3a9c"], lime: ["#d8f26a", "#5d7a16"], cream: ["#ffd9a0", "#a9661a"] };
-  function G(k, o) { o.c = COL[k][0]; o.d = COL[k][1]; return guy(o); }
   var sign = function (x, y, w, t, sz) {
     return '<g><rect x="' + (x - w / 2) + '" y="' + (y - 20) + '" width="' + w + '" height="36" rx="8" fill="#ffd9a0"/><text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="' + (sz || 18) + '" font-weight="600" fill="' + INK + '">' + t + "</text></g>";
   };
@@ -244,9 +370,9 @@ dialog button{margin-top:8px;padding:11px 20px;border-radius:99px;background:var
     '<g class="rise" style="animation-delay:-3.2s"><path d="M296,246 v-34 l26,-6 v32" fill="none" stroke="#d8f26a" stroke-width="6" stroke-linecap="round"/><circle cx="288" cy="248" r="9" fill="#d8f26a"/><circle cx="314" cy="240" r="9" fill="#d8f26a"/></g>' +
     '<g class="rise" style="animation-delay:-4.2s"><rect x="336" y="250" width="44" height="28" rx="10" fill="#fff3d6"/><path d="M346,264 h24" stroke="#071d24" stroke-width="4" stroke-linecap="round"/></g>' +
     '<path d="M196,330 L130,286 L190,262 L236,318Z" fill="#0c2c36" stroke="#36869c" stroke-width="4" stroke-linejoin="round"/><path d="M424,330 L490,286 L430,262 L384,318Z" fill="#0c2c36" stroke="#36869c" stroke-width="4" stroke-linejoin="round"/>' +
-    G("pink", { x: 310, y: 372, s: .8, open: 1, wave: 1, acc: "sprout" }) +
+    G("ima", { x: 310, y: 346, s: .8, ex: "emerveillement" }) +
     '<rect x="196" y="326" width="228" height="194" rx="10" fill="#071d24" stroke="#36869c" stroke-width="4"/>' + sign(310, 430, 170, "La boîte noire") +
-    G("teal", { x: 96, y: 516, s: 1.15, eye: 1, acc: "scope" }) + G("lime", { x: 520, y: 516, s: .8, flip: 1, acc: "sprout" }),
+    G("att", { x: 96, y: 516, s: 1, ex: "curiosite" }) + G("ref", { x: 524, y: 516, s: .8, flip: 1, ex: "reflexion", fx: 1 }),
 
     // 2. L'atelier du dialogue
     '<path d="M90,520 V190 Q300,90 510,190 V520" fill="none" stroke="#36869c" stroke-width="10" stroke-linecap="round"/>' +
@@ -255,7 +381,7 @@ dialog button{margin-top:8px;padding:11px 20px;border-radius:99px;background:var
     sign(300, 150, 230, "L’atelier du dialogue") +
     '<g class="bob"><path d="M96,300 h190 a16,16 0 0 1 16,16 v44 a16,16 0 0 1 -16,16 h-90 l-24,24 v-24 h-76 a16,16 0 0 1 -16,-16 v-44 a16,16 0 0 1 16,-16z" fill="#fff3d6"/><text x="191" y="334" text-anchor="middle" font-size="19" font-style="italic" fill="#071d24">« Et dans votre tête,</text><text x="191" y="358" text-anchor="middle" font-size="19" font-style="italic" fill="#071d24">ça se passe comment ? »</text></g>' +
     '<g class="bob" style="animation-delay:-1.4s"><path d="M366,246 h130 a16,16 0 0 1 16,16 v50 a16,16 0 0 1 -16,16 h-40 v24 l-24,-24 h-66 a16,16 0 0 1 -16,-16 v-50 a16,16 0 0 1 16,-16z" fill="#1a5868" stroke="#ffd9a0" stroke-width="3"/><circle cx="392" cy="287" r="13" fill="#ff8fa3"/><path d="M420,300 l14,-26 14,26z" fill="#b9a7ff"/><path d="M468,298 v-24 l18,-4 v22" fill="none" stroke="#d8f26a" stroke-width="5" stroke-linecap="round"/><circle cx="463" cy="299" r="6" fill="#d8f26a"/><circle cx="481" cy="293" r="6" fill="#d8f26a"/></g>' +
-    G("orange", { x: 210, y: 516, s: 1.1 }) + G("lilac", { x: 410, y: 516, s: 1.1, flip: 1, open: 1, acc: "sprout" }),
+    G("mem", { x: 206, y: 516, s: 1, ex: "ecoute" }) + G("com", { x: 412, y: 516, s: 1.05, flip: 1, ex: "evocation" }),
 
     // 3. Le phare du fondateur
     '<defs><linearGradient id="bm" x1="0" x2="1"><stop offset="0" stop-color="#fff3d6" stop-opacity=".9"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></linearGradient></defs>' +
@@ -265,21 +391,21 @@ dialog button{margin-top:8px;padding:11px 20px;border-radius:99px;background:var
     '<path d="M286,520 v-56 a14,14 0 0 1 28,0 v56z" fill="#0c2c36"/>' +
     '<path d="M150,520 q40,-60 100,-30 q20,-30 60,-16 q50,-30 110,10 q40,-10 60,36z" fill="#0c2c36"/>' +
     sign(300, 400, 150, "1920 – 2010", 20) +
-    G("cream", { x: 130, y: 516, s: .95, wave: 1 }) + G("teal", { x: 486, y: 516, s: .75, flip: 1, acc: "sprout" }),
+    G("mem", { x: 126, y: 516, s: .9, ex: "rememoration", fx: 1 }) + G("att", { x: 490, y: 516, s: .78, flip: 1, ex: "attention" }),
 
     // 4. La bibliothèque
     '<path d="M70,520 V150 Q300,30 530,150 V520Z" fill="#0c2c36" stroke="#36869c" stroke-width="5"/>' +
     [0, 1, 2].map(function (r) { var y = 190 + r * 96, out = '<path d="M100,' + (y + 70) + ' H500" stroke="#36869c" stroke-width="5"/>'; for (var i = 0, x = 110; x < 480; i++) { var w = 16 + (i * 7 + r * 5) % 18, h = 44 + (i * 13 + r * 9) % 24, col = ["#5fc2d6", "#ffa536", "#ff8fa3", "#b9a7ff", "#d8f26a", "#ffd9a0"][(i + r * 2) % 6]; if (!(r === 1 && x > 220 && x < 380)) out += '<rect x="' + x + '" y="' + (y + 68 - h) + '" width="' + w + '" height="' + h + '" rx="3" fill="' + col + '" opacity=".85"/>'; x += w + 5; } return out; }).join("") +
     '<g class="bob"><rect x="232" y="230" width="136" height="176" rx="8" fill="#ffa536" stroke="#071d24" stroke-width="4"/><rect x="232" y="230" width="16" height="176" fill="#a9541a"/><text x="308" y="286" text-anchor="middle" font-size="21" font-weight="600" fill="#071d24">Les profils</text><text x="308" y="312" text-anchor="middle" font-size="21" font-weight="600" fill="#071d24">pédagogiques</text><text x="308" y="372" text-anchor="middle" font-size="30" font-style="italic" fill="#071d24">1980</text></g>' +
     '<rect x="120" y="486" width="150" height="34" rx="5" fill="#b9a7ff"/><rect x="134" y="456" width="124" height="30" rx="5" fill="#5fc2d6"/>' +
-    G("orange", { x: 196, y: 456, s: .9, acc: "pack" }) + G("pink", { x: 440, y: 516, s: .85, flip: 1, acc: "glasses" }),
+    G("mem", { x: 196, y: 456, s: .82, ex: "concentration" }) + G("com", { x: 446, y: 516, s: .85, flip: 1, ex: "declic", fx: 1 }),
 
     // 5. La place des gestes mentaux
     '<path d="M10,150 Q300,230 590,150" fill="none" stroke="#ffd9a0" stroke-width="2.5"/>' +
     [40, 100, 160, 220, 280, 340, 400, 460, 520].map(function (x, i) { var y = 150 + 40 * Math.sin((x - 10) / 580 * Math.PI); return '<path d="M' + x + "," + y + " l14,34 l14,-" + (34 - (i < 4 ? -2 : 2)) + 'z" fill="' + ["#ffa536", "#ff8fa3", "#d8f26a", "#b9a7ff", "#5fc2d6"][i % 5] + '"/>'; }).join("") +
     '<rect x="6" y="470" width="588" height="50" rx="12" fill="#0c2c36" stroke="#36869c" stroke-width="4"/>' +
-    [["teal", "Attention", { eye: 1, acc: "scope" }], ["orange", "Mémorisation", { acc: "pack" }], ["lilac", "Compréhension", { acc: "glasses" }], ["lime", "Réflexion", { acc: "gear" }], ["pink", "Imagination créatrice", { acc: "spark", wave: 1, open: 1 }]].map(function (p, i) {
-      var x = 66 + i * 117, o = p[2]; o.x = x; o.y = 470; o.s = .9;
+    [["att", "Attention", {}], ["mem", "Mémorisation", {}], ["com", "Compréhension", {}], ["ref", "Réflexion", {}], ["ima", "Imagination créatrice", { ex: "imagination" }]].map(function (p, i) {
+      var x = 66 + i * 117, o = p[2]; o.x = x; o.y = 470; o.s = .78;
       var w = p[1].split(" "), l2 = w.length > 1 ? w.pop() : "";
       return G(p[0], o) + '<text x="' + x + '" y="' + (l2 ? 492 : 501) + '" text-anchor="middle" font-size="14.5" font-weight="600" fill="#ffd9a0">' + (l2 ? w.join(" ") : p[1]) + "</text>" + (l2 ? '<text x="' + x + '" y="510" text-anchor="middle" font-size="14.5" font-weight="600" fill="#ffd9a0">' + l2 + "</text>" : "");
     }).join(""),
@@ -288,11 +414,11 @@ dialog button{margin-top:8px;padding:11px 20px;border-radius:99px;background:var
     '<g class="float"><path d="M300,20 C410,20 470,100 470,180 C470,260 380,310 350,360 H250 C220,310 130,260 130,180 C130,100 190,20 300,20Z" fill="#ffa536"/>' +
     '<path d="M300,20 C350,60 366,250 330,360 H270 C234,250 250,60 300,20Z" fill="#ffd9a0"/><path d="M196,62 C150,150 190,270 250,360 M404,62 C450,150 410,270 350,360" fill="none" stroke="#a9541a" stroke-width="4"/>' +
     '<path d="M256,360 L266,420 M344,360 L334,420" stroke="#ffd9a0" stroke-width="4"/>' +
-    G("cream", { x: 300, y: 462, s: .62, wave: 1, open: 1 }) +
+    G("you", { x: 300, y: 450, s: .6, ex: "reussite" }) +
     '<path d="M254,418 h92 l-8,58 a10,10 0 0 1 -10,8 h-56 a10,10 0 0 1 -10,-8z" fill="#a9541a" stroke="#071d24" stroke-width="4"/><path d="M260,440 h80 M264,460 h72" stroke="#071d24" stroke-width="3" opacity=".5"/>' +
     '<path d="M346,418 l40,-50" stroke="#ffd9a0" stroke-width="3"/><path d="M386,366 l96,-10 -20,28 24,24 -96,8z" fill="#ff8fa3"/><text x="432" y="394" text-anchor="middle" font-size="19" font-weight="600" fill="#071d24" transform="rotate(-4 432 394)">À vous !</text></g>' +
     '<rect x="150" y="500" width="300" height="20" rx="6" fill="#0c2c36" stroke="#36869c" stroke-width="4"/><path d="M180,520 v-20 M420,520 v-20" stroke="#36869c" stroke-width="4"/>' +
-    G("teal", { x: 96, y: 516, s: .85, wave: 1, acc: "sprout" }) + G("lilac", { x: 520, y: 516, s: .8, flip: 1, wave: 1 })
+    G("att", { x: 96, y: 516, s: .85, ex: "reussite" }) + G("ima", { x: 524, y: 516, s: .8, flip: 1, ex: "emerveillement" })
   ];
   var PLACES = ["La boîte noire", "L’atelier du dialogue", "Le phare du fondateur", "La bibliothèque", "La place des quatre concepts", "L’embarcadère"];
   var HEADS = ["Qu’est-ce que la <em>Gestion Mentale</em> ?", "Les <em>outils</em> de la Gestion Mentale", "Antoine de <em>La Garanderie</em>, le fondateur", "La <em>bibliographie</em>", "Les <em>4 concepts</em> fondamentaux", "Réactivation et <em>mise en projet</em>"];
@@ -317,7 +443,7 @@ dialog button{margin-top:8px;padding:11px 20px;border-radius:99px;background:var
       '</div><div class="art"><svg viewBox="0 0 600 520" role="img" aria-label="' + PLACES[i] + '">' + ART[i] + "</svg></div></section>";
   });
   $("#world").innerHTML = html;
-  $("#you").insertAdjacentHTML("beforeend", '<svg viewBox="-60 -150 120 160">' + G("cream", { x: 0, y: 0, s: 1, acc: "sprout" }) + "</svg>");
+  $("#you").insertAdjacentHTML("beforeend", '<svg viewBox="-60 -150 120 160">' + G("you", { x: 0, y: -2, s: .88 }) + "</svg>");
   $("#mot-txt").innerHTML = IFP.bienvenue.map(function (p) { return "<p>" + p + "</p>"; }).join("");
   $("#open-mot").addEventListener("click", function () { $("#mot").showModal(); });
 
