@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planche des personnages — IF Paris</title>
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+:root{--night:#071d24;--deep:#0c2c36;--panel:#103c49;--glow:#ffd9a0;--pad:clamp(18px,4vw,64px)}
+body{background:linear-gradient(#0a2530,#0f3a47 60%,#123f4c);background-attachment:fixed;color:#d9e6e4;font-size:17px;line-height:1.55}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad)}
+header.top img{width:104px;filter:brightness(0) invert(1);opacity:.92}
+.chip{padding:9px 16px;border-radius:99px;border:1.5px solid rgba(255,217,160,.5);color:var(--glow);font-weight:600;font-size:14px;text-decoration:none}
+.chip:hover{background:var(--glow);color:var(--night)}
+section{padding:clamp(28px,5vw,70px) var(--pad)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--glow)}
+h1,h2{font-family:var(--serif);font-weight:400;font-variation-settings:"SOFT" 100;color:#fff;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,92px);line-height:.96;margin:12px 0 18px}
+h2{font-size:clamp(30px,3.6vw,54px);line-height:1.02;margin:10px 0 12px}
+h1 em,h2 em{font-style:italic;color:var(--glow);font-variation-settings:"SOFT" 100,"WONK" 1}
+.lead{max-width:62ch;font-size:clamp(17px,1.4vw,20px)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.legend li{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,217,160,.22);font-size:14.5px;color:#fff}
+.legend i{width:18px;height:18px;border-radius:50%}
+.legend span{color:#a9c4c4}
+
+/* Essais de famille */
+.fam{margin-top:26px;padding:clamp(18px,2.4vw,32px);border-radius:28px;background:rgba(7,29,36,.45);border:1px solid rgba(255,217,160,.18)}
+.fam+.fam{margin-top:18px}
+.fam header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:8px}
+.fam header p{max-width:70ch;color:#b9d0cf;font-size:15.5px}
+.cast{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.4vw,22px);align-items:end}
+.cast figure,.you figure{text-align:center}
+.cast svg{width:100%;max-width:230px;margin:0 auto;overflow:visible}
+figcaption{font-size:14.5px;font-weight:600;color:#fff;margin-top:2px}
+figcaption small{display:block;font-weight:400;font-size:13px;color:#a9c4c4}
+
+/* Expressions */
+.sheet{margin-top:20px;overflow-x:auto;border-radius:28px;background:rgba(7,29,36,.45);border:1px solid rgba(255,217,160,.18)}
+.grid{display:grid;grid-template-columns:150px repeat(10,minmax(112px,1fr));min-width:1290px}
+.grid>*{padding:8px 4px;border-bottom:1px solid rgba(255,217,160,.12)}
+.grid .h{position:sticky;top:0;padding:14px 6px 12px;text-align:center;font-weight:600;font-size:14px;color:#fff;line-height:1.25;background:rgba(7,29,36,.9)}
+.grid .h small{display:block;font-weight:400;font-size:12px;color:#a9c4c4;font-style:italic}
+.grid .who{display:flex;flex-direction:column;justify-content:center;padding-left:20px;font-family:var(--serif);font-size:19px;line-height:1.15;color:#fff}
+.grid .who i{width:26px;height:6px;border-radius:3px;margin-bottom:8px}
+.grid svg{width:100%;overflow:visible}
+.grid .c{transition:background .2s;border-radius:14px}
+.grid .c:hover{background:rgba(255,217,160,.08)}
+
+/* Vous */
+.you{margin-top:26px}
+.you article{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(16px,3vw,48px);align-items:center;padding:clamp(18px,2.4vw,36px);border-radius:28px;background:rgba(7,29,36,.45);border:1px solid rgba(255,217,160,.18)}
+.you .hero{text-align:center}
+.you .big svg{width:100%;max-width:300px;margin:0 auto;overflow:visible}
+.you h3{font-family:var(--serif);font-weight:450;font-size:clamp(24px,2.1vw,32px);line-height:1.05;color:#fff;margin:0 0 8px}
+.you h3 b{color:var(--glow);font-weight:450}
+.you p{font-size:15px;color:#b9d0cf;line-height:1.5}
+.nine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.nine figure{text-align:center;padding:4px 2px 10px;border-radius:14px;transition:background .2s}
+.nine figure:hover{background:rgba(255,217,160,.08)}
+.nine svg{width:100%;max-width:190px;margin:0 auto;overflow:visible}
+.nine figcaption{font-size:13.5px}
+.nine figcaption small{font-style:italic;font-size:12px}
+footer{padding:10px var(--pad) 50px;font-size:13.5px;color:#8fb0b0}
+
+/* Vie des personnages */
+.bob{animation:bob 3.2s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-5px)}}
+.lids{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5.4s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.turn{transform-box:fill-box;transform-origin:50% 50%;animation:turn 7s linear infinite}
+.turn.rev{animation-direction:reverse;animation-duration:4s}
+@keyframes turn{to{transform:rotate(360deg)}}
+.twinkle{transform-box:fill-box;transform-origin:50% 50%;animation:tw 1.6s ease-in-out infinite alternate}
+@keyframes tw{from{transform:scale(.72);opacity:.6}}
+
+@media (max-width:900px){
+  .cast{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .you article{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="../index.html" aria-label="Retour à l’accueil"><img src="../assets/logo.svg" alt="IF Paris"></a>
+  <a class="chip" href="../index.html">← Les versions</a>
+</header>
+
+<section>
+  <p class="eyebrow">Planche de recherche · base version 3</p>
+  <h1>Les <em>petits bonshommes</em></h1>
+  <p class="lead">Un personnage par geste mental, reconnaissable à sa couleur, à sa silhouette et à son accessoire. Dix expressions pour chacun, et l’explorateur pour « Vous ».</p>
+  <ul class="legend" id="legend"></ul>
+</section>
+
+<section>
+  <p class="eyebrow">1 · La famille</p>
+  <h2>Cinq galets, <em>un caractère chacun</em></h2>
+  <p class="lead">La silhouette change d’un personnage à l’autre, pour qu’on les reconnaisse même sans la couleur.</p>
+  <div id="families"></div>
+</section>
+
+<section>
+  <p class="eyebrow">2 · Expressions</p>
+  <h2>Dix expressions <em>de la vie mentale</em></h2>
+  <p class="lead">Pas de colère ni de peur : uniquement ce qui se passe quand on pense.</p>
+  <div class="sheet"><div class="grid" id="grid"></div></div>
+</section>
+
+<section>
+  <p class="eyebrow">3 · Le voyageur</p>
+  <h2>« Vous » sera <em>l’explorateur</em></h2>
+  <p class="lead">Une tête et un corps séparés : la seule silhouette « humaine » du monde, donc impossible à confondre avec un geste mental. Ici dans neuf expressions de voyage.</p>
+  <div class="you" id="you"></div>
+</section>
+
+<footer>Tous les personnages sont dessinés par le code de cette page : couleurs, accessoires et expressions se modifient en un endroit.</footer>
+
+<script>
+(function () {
+  const INK = "#071d24", CREAM = "#ffd9a0";
+  const COL = { att: ["#5fc2d6", "#1d5566"], mem: ["#ffa536", "#a9541a"], com: ["#b9a7ff", "#4a3a9c"], ref: ["#d8f26a", "#5d7a16"], ima: ["#ff8fa3", "#a8324b"], you: ["#ffd9a0", "#a9661a"] };
+  const GESTES = [
+    ["att", "L’attention", "lunette à un verre", "Vigilant, tout en regard"],
+    ["mem", "La mémorisation", "banane", "Rond, il garde tout sur lui"],
+    ["com", "La compréhension", "lunettes", "Posé, il regarde de près"],
+    ["ref", "La réflexion", "engrenages", "Carré, il fait tourner les idées"],
+    ["ima", "L’imagination créatrice", "étoile", "Vif, toujours un peu ailleurs"]
+  ];
+  const r1 = n => Math.round(n * 10) / 10;
+  const star = (cx, cy, R, r, n) => { let p = []; for (let i = 0; i < n * 2; i++) { const a = Math.PI * i / n - Math.PI / 2, q = i % 2 ? r : R; p.push(r1(cx + q * Math.cos(a)) + "," + r1(cy + q * Math.sin(a))); } return p.join(" "); };
+  const spark = (x, y, s, cls) => `<path class="${cls || ""}" d="M${x},${y - s} l${s * .3},${s * .7} ${s * .7},${s * .3} -${s * .7},${s * .3} -${s * .3},${s * .7} -${s * .3},-${s * .7} -${s * .7},-${s * .3} ${s * .7},-${s * .3}z" fill="#fff3d6"/>`;
+
+  /* ---------- Les dix expressions ---------- */
+  const EXPR = [
+    ["attention", "Attention", "Je suis là", { L: "wide", R: "wide", p: [0, 0], brow: { a: 0, dy: -5 }, mouth: "small", fx: "alert" }],
+    ["concentration", "Concentration", "Je m’applique", { L: "squint", R: "squint", p: [0, .1], brow: { a: 15, dy: 3 }, mouth: "tongue", fx: "focus" }],
+    ["reflexion", "Réflexion", "Je cherche", { L: "open", R: "open", p: [.8, -.8], brow: { a: 6, dy: 1, aR: -12, dyR: -5 }, mouth: "skew", fx: "dots", arms: "chin" }],
+    ["evocation", "Évocation", "Je le revois, je me le redis", { L: "closed", R: "closed", p: [0, 0], brow: { a: -5, dy: -2 }, mouth: "soft", fx: "cloud" }],
+    ["imagination", "Imagination", "Et si…", { L: "dream", R: "dream", p: [-.3, -.6], brow: { a: -10, dy: -5 }, mouth: "smile", fx: "sparkles", arms: "open" }],
+    ["declic", "Déclic", "J’ai compris !", { L: "wide", R: "wide", p: [0, -.4], brow: { a: -12, dy: -7 }, mouth: "oh", fx: "bulb", arms: "point" }],
+    ["rememoration", "Remémoration", "Je retrouve", { L: "squint", R: "squint", p: [-.9, -.3], brow: { a: -6, dy: -3 }, mouth: "flat", fx: "rewind" }],
+    ["doute", "Doute", "Hmm, pas sûr", { L: "open", R: "open", p: [-.6, .1], brow: { a: 10, dy: 0, aR: -14, dyR: -6 }, mouth: "wavy", fx: "q" }],
+    ["curiosite", "Curiosité", "Tiens, tiens", { L: "wide", R: "open", p: [.7, .2], brow: { a: -6, dy: -4 }, mouth: "small", tilt: 8 }],
+    ["reussite", "Réussite", "J’y suis arrivé", { L: "happy", R: "happy", p: [0, 0], brow: { a: -8, dy: -4 }, mouth: "grin", fx: "confetti", arms: "up" }]
+  ];
+  const PLUS = {
+    emerveillement: ["Émerveillement", "Oh, c’est beau !", { L: "star", R: "star", p: [0, -.2], brow: { a: -12, dy: -7 }, mouth: "oh", fx: "wow", arms: "open" }],
+    enroute: ["En route", "J’y vais", { L: "open", R: "open", p: [.8, 0], brow: { a: 10, dy: 1 }, mouth: "grin", fx: "go", arms: "point" }],
+    ecoute: ["Écoute", "Je tends l’oreille", { L: "open", R: "open", p: [.9, -.1], brow: { a: -7, dy: -4 }, mouth: "soft", fx: "notes", tilt: -7 }]
+  };
+  const NEUTRE = { L: "open", R: "open", p: [.15, 0], mouth: "smile" };
+
+  function eye(cx, cy, r, type, p) {
+    const px = r1(cx + p[0] * r * .38), py = r1(cy + p[1] * r * .38), ln = `fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"`;
+    if (type === "closed") return `<path d="M${cx - r * .85},${cy - 1} q${r * .85},${r * .75} ${r * 1.7},0" ${ln}/>`;
+    if (type === "happy") return `<path d="M${cx - r * .85},${cy + r * .3} q${r * .85},${-r} ${r * 1.7},0" ${ln}/>`;
+    if (type === "squint") return `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r * .52}" fill="#fff"/><circle cx="${px}" cy="${cy}" r="${r * .42}" fill="${INK}"/><path d="M${cx - r},${cy - r * .42} q${r},${-r * .25} ${r * 2},0" ${ln}/>`;
+    if (type === "wide") return `<circle cx="${cx}" cy="${cy}" r="${r * 1.12}" fill="#fff"/><circle cx="${px}" cy="${py}" r="${r * .36}" fill="${INK}"/><circle cx="${px - r * .12}" cy="${py - r * .14}" r="${r * .1}" fill="#fff"/>`;
+    if (type === "star") return `<circle cx="${cx}" cy="${cy}" r="${r * 1.08}" fill="#fff"/><polygon points="${star(px, py, r * .72, r * .3, 5)}" fill="#ffb020" stroke="#ffb020" stroke-width="1.5" stroke-linejoin="round"/>`;
+    if (type === "dream") return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff"/><circle cx="${px}" cy="${py}" r="${r * .62}" fill="${INK}"/><circle cx="${px - r * .2}" cy="${py - r * .22}" r="${r * .2}" fill="#fff"/><circle cx="${px + r * .22}" cy="${py + r * .2}" r="${r * .1}" fill="#fff"/>`;
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff"/><circle cx="${px}" cy="${py}" r="${r * .48}" fill="${INK}"/><circle cx="${px - r * .15}" cy="${py - r * .17}" r="${r * .13}" fill="#fff"/>`;
+  }
+  const brow = (cx, cy, r, a, dy) => `<path d="M${-r * .75},0 H${r * .75}" transform="translate(${cx},${r1(cy - r - 6 + dy)}) rotate(${a})" fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/>`;
+  function mouth(t, y) {
+    const ln = `fill="none" stroke="${INK}" stroke-width="3.8" stroke-linecap="round"`;
+    switch (t) {
+      case "soft": return `<path d="M-5,${y + 1} Q2,${y + 6} 9,${y + 1}" ${ln}/>`;
+      case "grin": return `<path d="M-11,${y - 2} Q2,${y + 17} 15,${y - 2}Z" fill="${INK}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M-3,${y + 6} Q2,${y + 2} 8,${y + 6} Q2,${y + 11} -3,${y + 6}Z" fill="#ff8fa3"/>`;
+      case "small": return `<ellipse cx="2" cy="${y + 3}" rx="4" ry="4.6" fill="${INK}"/>`;
+      case "oh": return `<ellipse cx="2" cy="${y + 4}" rx="6.5" ry="8.5" fill="${INK}"/>`;
+      case "flat": return `<path d="M-6,${y + 3} H10" ${ln}/>`;
+      case "skew": return `<path d="M-4,${y + 5} Q5,${y + 4} 12,${y - 1}" ${ln}/>`;
+      case "wavy": return `<path d="M-8,${y + 3} q4.5,-6 9,0 t9,0" ${ln}/>`;
+      case "tongue": return `<path d="M-7,${y + 2} Q2,${y + 7} 11,${y + 2}" ${ln}/><ellipse cx="9" cy="${y + 7}" rx="4.2" ry="5" fill="#ff8fa3" stroke="${INK}" stroke-width="2"/>`;
+      default: return `<path d="M-8,${y} Q2,${y + 10} 12,${y}" ${ln}/>`;
+    }
+  }
+  function face(f, e, glasses, goggle) {
+    const one = f.eyes === 1, p = e.p || [0, 0];
+    let s = `<g transform="translate(${f.x},${f.y}) scale(${f.s})">`, b = e.brow;
+    if (one) {
+      if (goggle) {  // la sangle fait le tour de la tête, le verre est cerclé de métal
+        const w = r1(goggle / f.s);
+        s += `<path d="M${-w},0 H${w}" stroke="#0c2c36" stroke-width="14"/><path d="M${-w},-4 H${w}" stroke="#2f7286" stroke-width="2.5"/><circle cx="1" cy="0" r="22" fill="#eafaff" opacity=".3"/>`;
+      }
+      s += `<g class="lids">${eye(1, 0, 19, e.L, p)}</g>`;
+      if (goggle) s += `<circle cx="1" cy="0" r="24.5" fill="none" stroke="#6f858b" stroke-width="9"/><circle cx="1" cy="0" r="24.5" fill="none" stroke="#e6eef0" stroke-width="4"/><path d="M-14,-12 a20,20 0 0 1 10,-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/><circle cx="-27.5" cy="0" r="3" fill="#e6eef0"/><circle cx="29.5" cy="0" r="3" fill="#e6eef0"/>`;
+      if (b) s += brow(1, 0, goggle ? 27 : 19, b.aR !== undefined ? b.aR : -b.a, b.dyR !== undefined ? b.dyR : b.dy);
+      s += mouth(e.mouth, goggle ? 37 : 30);
+    } else {
+      s += `<g class="lids">${eye(-13, 0, 11.5, e.L, p)}${eye(15, 0, 11.5, e.R, p)}</g>`;
+      if (glasses) s += `<g fill="none" stroke="${INK}" stroke-width="4"><circle cx="-13" cy="0" r="15.5"/><circle cx="15" cy="0" r="15.5"/><path d="M-28.5,-2 l-11,-4 M30.5,-2 l10,-4 M1,-3 q1,-3 0,0"/></g>`;
+      if (b) s += brow(-13, 0, glasses ? 15.5 : 11.5, b.a, b.dy) + brow(15, 0, glasses ? 15.5 : 11.5, b.aR !== undefined ? b.aR : -b.a, b.dyR !== undefined ? b.dyR : b.dy);
+      s += mouth(e.mouth, 24);
+    }
+    return s + "</g>";
+  }
+
+  /* ---------- Ce qui flotte autour de la tête ---------- */
+  function fx(name, top, f) {
+    const ln = `fill="none" stroke="${CREAM}" stroke-width="4" stroke-linecap="round"`;
+    switch (name) {
+      case "alert": return `<path d="M-16,${top - 8} l-7,-13 M0,${top - 11} v-15 M16,${top - 8} l7,-13" ${ln}/>`;
+      case "focus": return `<path d="M-66,${f.y - 12} l13,5 M-68,${f.y + 2} h14 M-66,${f.y + 16} l13,-5 M66,${f.y - 12} l-13,5 M68,${f.y + 2} h-14 M66,${f.y + 16} l-13,-5" ${ln}/>`;
+      case "dots": return `<g fill="${CREAM}"><circle cx="30" cy="${top - 6}" r="4"/><circle cx="41" cy="${top - 20}" r="6.5"/><circle cx="56" cy="${top - 40}" r="10"/></g>`;
+      case "cloud": return `<g fill="${CREAM}"><circle cx="24" cy="${top - 4}" r="3.5"/><circle cx="31" cy="${top - 14}" r="5"/><ellipse cx="42" cy="${top - 40}" rx="27" ry="18"/><circle cx="24" cy="${top - 34}" r="12"/><circle cx="58" cy="${top - 34}" r="13"/><circle cx="42" cy="${top - 52}" r="13"/></g><circle cx="31" cy="${top - 38}" r="7" fill="#ff8fa3"/><path d="M42,${top - 31} l8,-15 8,15z" fill="#b9a7ff"/>`;
+      case "sparkles": return spark(-36, top - 8, 9, "twinkle") + spark(32, top - 22, 12, "twinkle") + spark(2, top - 36, 8, "twinkle");
+      case "bulb": return `<path d="M-22,${top - 30} l-11,-5 M22,${top - 30} l11,-5 M0,${top - 50} v-12 M-15,${top - 44} l-8,-9 M15,${top - 44} l8,-9" ${ln}/><circle cx="0" cy="${top - 28}" r="13" fill="#ffd24a"/><rect x="-6" y="${top - 17}" width="12" height="9" rx="2.5" fill="${CREAM}"/>`;
+      case "rewind": return `<path d="M52,${top - 22} a15,15 0 1 1 -8,-13" ${ln}/><path d="M38,${top - 44} l8,9 -12,3z" fill="${CREAM}"/>`;
+      case "go": return `<path d="M-74,${f.y + 34} h18 M-78,${f.y + 48} h24 M-72,${f.y + 62} h16" ${ln}/><path d="M40,${top - 10} l16,-8 -4,14" ${ln}/>`;
+      case "wow": return spark(-40, top - 4, 11, "twinkle") + spark(38, top - 14, 14, "twinkle") + spark(0, top - 30, 9, "twinkle") + spark(-18, top - 44, 6, "twinkle") + spark(26, top - 46, 7, "twinkle");
+      case "notes": return `<g fill="${CREAM}"><ellipse cx="34" cy="${top - 10}" rx="6" ry="4.5"/><rect x="38" y="${top - 34}" width="3" height="24"/><path d="M38,${top - 34} q10,2 12,12 q-6,-6 -12,-5z"/><ellipse cx="-36" cy="${top - 2}" rx="5" ry="3.8"/><rect x="-33" y="${top - 22}" width="2.6" height="20"/></g>`;
+      case "q": return `<text x="36" y="${top - 6}" font-family="Fraunces,Georgia,serif" font-size="46" font-style="italic" fill="${CREAM}">?</text>`;
+      case "confetti": return `<rect x="-40" y="${top - 22}" width="9" height="5" rx="2" fill="#5fc2d6" transform="rotate(-25 -36 ${top - 20})"/><rect x="30" y="${top - 30}" width="9" height="5" rx="2" fill="#d8f26a" transform="rotate(30 34 ${top - 28})"/><circle cx="-14" cy="${top - 34}" r="4" fill="#ff8fa3"/><circle cx="14" cy="${top - 16}" r="3.5" fill="#b9a7ff"/><path d="M0,${top - 26} l4,-9 4,9z" fill="#ffa536"/>` + spark(46, top - 8, 7);
+    }
+    return "";
+  }
+
+  /* ---------- Accessoires ---------- */
+  function accessory(kind, d, col) {
+    const f = d.face, o = { back: "", front: "", head: "", lift: 0, glasses: false };
+    if (kind === "lunette à un verre") o.goggle = true;
+    if (kind === "banane") {
+      // Sac banane : poche en croissant, zip sur le dessus, boucle sur la sangle. Porté décalé sur un côté.
+      const by = r1(Math.min(-20, f.y + 46 * f.s)), w = d.belly || d.sh[0], ox = r1(w * .26);
+      o.front = `<path d="M-${w},${by - 6} Q0,${by + 7} ${w},${by - 3}" fill="none" stroke="${INK}" stroke-width="6.5" stroke-linecap="round"/>` +
+        `<rect x="${-ox - 15}" y="${by - 7}" width="11" height="11" rx="2.5" fill="${CREAM}" stroke="${INK}" stroke-width="2.2" transform="rotate(8 ${-ox - 10} ${by - 2})"/>` +
+        `<g transform="translate(${ox},${by}) rotate(-7)">` +
+        `<path d="M-25,-5 Q0,-11 25,-5 Q32,9 16,15 Q0,20 -16,15 Q-32,9 -25,-5Z" fill="#5fc2d6" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>` +
+        `<path d="M-21,5 Q0,13 21,5" fill="none" stroke="#1d5566" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>` +
+        `<path d="M-19,-1 Q0,-6 19,-1" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1.5 3.6"/>` +
+        `<rect x="17" y="-3" width="5" height="9" rx="2" fill="${CREAM}" stroke="${INK}" stroke-width="1.6"/>` +
+        `<path d="M-17,-7 q-4,-3 -8,2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".5"/></g>`;
+    }
+    if (kind === "lunettes") o.glasses = true;
+    if (kind === "engrenages") {
+      const t = d.top;
+      o.head = `<g class="turn"><circle cx="-6" cy="${t - 22}" r="12.5" fill="none" stroke="${CREAM}" stroke-width="9" stroke-dasharray="6.6 6.5"/><circle cx="-6" cy="${t - 22}" r="7.5" fill="none" stroke="${CREAM}" stroke-width="4"/></g>` +
+        `<g class="turn rev"><circle cx="17" cy="${t - 9}" r="6.5" fill="none" stroke="#ffa536" stroke-width="6" stroke-dasharray="4.4 4.1"/></g>`;
+      o.lift = 42;
+    }
+    if (kind === "étoile") {
+      const t = d.top, x = d.tip || 0;
+      o.head = `<path d="M${x},${t + 3} q-3,-10 1,-18" fill="none" stroke="${col[1]}" stroke-width="4" stroke-linecap="round"/><polygon class="twinkle" points="${star(x + 1, t - 28, 15, 6.5, 5)}" fill="#fff3d6" stroke="#fff3d6" stroke-width="3" stroke-linejoin="round"/>`;
+      o.lift = 46;
+    }
+    return o;
+  }
+
+  /* ---------- Le dessin d'un personnage ---------- */
+  let uid = 0;
+  function character(d, e, opt) {
+    opt = opt || {};
+    const [c, dk] = d.col, f = d.face, sx = d.sh[0], sy = d.sh[1], thin = d.limb === "thin";
+    const acc = d.acc ? accessory(d.acc, d, d.col) : { back: "", front: "", head: "", lift: 0, glasses: false };
+    const arm = p => `<path d="${p}" fill="none" stroke="${thin ? dk : c}" stroke-width="${thin ? 6 : 10}" stroke-linecap="round"/>`;
+    const pose = d.arms === false ? "none" : (e.arms || "down");
+    const A = {
+      down: [`M-${sx},${sy} q-16,8 -16,26`, `M${sx},${sy} q16,8 16,26`],
+      up: [`M-${sx},${sy} q-18,-8 -22,-34`, `M${sx},${sy} q18,-8 22,-34`],
+      open: [`M-${sx},${sy} q-20,-2 -28,-16`, `M${sx},${sy} q20,-2 28,-16`],
+      point: [`M-${sx},${sy} q-16,8 -16,26`, `M${sx},${sy} q20,-10 22,-40`],
+      chin: [`M-${sx},${sy} q-16,8 -16,26`, `M${sx},${sy} Q${sx + 18},${sy + 26} ${r1(f.x + 16 * f.s)},${r1(f.y + 40 * f.s)}`]
+    }[pose];
+    let s = `<g transform="rotate(${e.tilt || 0})"><g class="bob" style="animation-delay:${(-(uid++ * .53) % 3.2).toFixed(2)}s">`;
+    s += (d.back ? d.back(c, dk) : "") + acc.back;
+    if (d.feet === "legs") s += `<path d="M-13,-24 V-3 M13,-24 V-3" stroke="${dk}" stroke-width="6" stroke-linecap="round"/>`;
+    if (d.feet !== false) s += `<ellipse cx="-15" cy="0" rx="13" ry="6.5" fill="${dk}"/><ellipse cx="15" cy="0" rx="13" ry="6.5" fill="${dk}"/>`;
+    if (A) s += arm(A[0]) + (pose === "chin" ? "" : arm(A[1]));
+    s += d.body(c, dk) + (d.over ? d.over(c, dk) : "") + acc.front;
+    s += `<g class="facewrap">${face(f, e, acc.glasses, acc.goggle && (d.strap || d.sh[0]))}</g>`;
+    if (A && pose === "chin") s += arm(A[1]);
+    s += acc.head + (e.fx ? fx(e.fx, d.top - acc.lift, f) : "");
+    return `<svg viewBox="${opt.vb || "-80 -216 160 232"}" role="img" aria-label="${opt.label || ""}">${s}</g></g></svg>`;
+  }
+
+  /* ---------- Silhouettes ---------- */
+  const fill = (path, extra) => c => `<path d="${path}" fill="${c}" ${extra || ""}/>`;
+  const shine = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="14" fill="#fff" opacity=".22" transform="rotate(18 ${x} ${y})"/>`;
+  const TALL = "M-31,-8 C-38,-70 -27,-130 0,-130 C27,-130 38,-70 31,-8 C29,3 -29,3 -31,-8Z";
+  const SQUAT = "M-49,-10 C-59,-56 -41,-104 0,-104 C41,-104 59,-56 49,-10 C47,3 -47,3 -49,-10Z";
+  const PEAR = "M-45,-10 C-54,-48 -30,-114 0,-114 C30,-114 54,-48 45,-10 C43,3 -43,3 -45,-10Z";
+  const BLOCK = "M-41,-6 V-84 Q-41,-108 -18,-108 H18 Q41,-108 41,-84 V-6 Q41,3 30,3 H-30 Q-41,3 -41,-6Z";
+  const DROP = "M-39,-10 C-51,-58 -27,-86 -7,-128 C2,-98 49,-62 39,-10 C37,3 -37,3 -39,-10Z";
+
+  const FAMILIES = [
+    { id: "A", nom: "Les galets", desc: "Chacun a sa carrure : élancé, rond, en poire, carré, en flamme. Formes pleines et douces, sans contour.",
+      defs: {
+        att: { body: c => fill(TALL)(c) + shine(-13, -108), face: { x: 0, y: -92, s: 1, eyes: 1 }, sh: [30, -52], top: -130, strap: 31 },
+        mem: { body: c => fill(SQUAT)(c) + shine(-22, -84), face: { x: 0, y: -72, s: .92, eyes: 2 }, sh: [50, -48], belly: 52, top: -104 },
+        com: { body: c => fill(PEAR)(c) + shine(-15, -94), face: { x: 0, y: -74, s: 1, eyes: 2 }, sh: [43, -46], top: -114 },
+        ref: { body: c => fill(BLOCK)(c) + shine(-24, -86), face: { x: 0, y: -70, s: 1, eyes: 2 }, sh: [41, -50], top: -108 },
+        ima: { body: c => fill(DROP)(c) + shine(-18, -70), face: { x: 2, y: -58, s: .95, eyes: 2 }, sh: [38, -40], top: -128, tip: -7 }
+      } }
+  ];
+  FAMILIES.forEach(fam => GESTES.forEach(g => { const d = fam.defs[g[0]]; d.col = COL[g[0]]; d.acc = g[2]; }));
+
+  /* ---------- Le voyageur : trois variantes du promeneur ---------- */
+  const SKIN = COL.you[0], HEAD = (r, y) => `<circle cx="0" cy="${y}" r="${r}" fill="${SKIN}"/>` + shine(-13, y - 13);
+  const YOU = [
+    { nom: "L’explorateur", txt: "Chapeau d’aventure, foulard et sacoche en bandoulière d’où dépasse une carte. Il part découvrir un territoire : le sien.",
+      col: COL.you,
+      back: () => `<ellipse cx="0" cy="-116" rx="45" ry="9" fill="#a9661a"/>`,
+      body: c => `<path d="M-27,-6 C-33,-38 -24,-66 0,-66 C24,-66 33,-38 27,-6 C25,3 -25,3 -27,-6Z" fill="${c}"/>` + HEAD(31, -90),
+      over: () => `<path d="M-22,-60 L23,-20" stroke="#a9541a" stroke-width="5.5" stroke-linecap="round"/><path d="M18,-44 l9,-14 7,5 -6,13z" fill="#fff3d6" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><rect x="8" y="-38" width="27" height="22" rx="6" fill="#ffa536" stroke="${INK}" stroke-width="3"/><path d="M8,-30 H35" stroke="${INK}" stroke-width="2.5"/><circle cx="21.5" cy="-27" r="2.6" fill="#fff3d6" stroke="${INK}" stroke-width="1.5"/>` +
+        `<path d="M-20,-64 Q0,-54 20,-64 L4,-46 Q0,-42 -4,-46Z" fill="#d8f26a"/>` +
+        `<path d="M-26,-116 Q-27,-146 0,-146 Q27,-146 26,-116 Q0,-108 -26,-116Z" fill="#c98a3c"/><path d="M-26,-121 Q0,-113 26,-121" fill="none" stroke="${INK}" stroke-width="5.5"/><path d="M-44,-116 Q0,-102 44,-116" fill="none" stroke="#a9661a" stroke-width="7" stroke-linecap="round"/><path d="M17,-124 l9,-16 3,13z" fill="#ff8fa3"/>`,
+      face: { x: 0, y: -86, s: .76, eyes: 2 }, sh: [26, -44], top: -150 }
+  ];
+
+  /* ---------- Mise en page ---------- */
+  const $ = s => document.querySelector(s);
+  $("#legend").innerHTML = GESTES.map(g => `<li><i style="background:${COL[g[0]][0]}"></i>${g[1]} <span>· ${g[2]}</span></li>`).join("");
+
+  $("#families").innerHTML = FAMILIES.map(fam => `<div class="fam"><header><p>${fam.desc}</p></header><div class="cast">` +
+    GESTES.map(g => `<figure>${character(fam.defs[g[0]], NEUTRE, { label: g[1], vb: "-72 -186 144 198" })}<figcaption>${g[1]}<small>${g[3]}</small></figcaption></figure>`).join("") + "</div></div>").join("");
+
+  function drawGrid(fam) {
+    let h = `<div class="h"></div>` + EXPR.map(e => `<div class="h">${e[1]}<small>« ${e[2]} »</small></div>`).join("");
+    GESTES.forEach(g => {
+      h += `<div class="who"><i style="background:${COL[g[0]][0]}"></i>${g[1]}</div>`;
+      EXPR.forEach(e => { h += `<div class="c">${character(fam.defs[g[0]], e[3], { label: g[1] + ", " + e[1] })}</div>`; });
+    });
+    $("#grid").innerHTML = h;
+  }
+  drawGrid(FAMILIES[0]);
+
+  const pick = k => PLUS[k] || EXPR.find(e => e[0] === k).slice(1);
+  const NINE = ["curiosite", "ecoute", "concentration", "reflexion", "evocation", "doute", "declic", "emerveillement", "enroute"];
+  $("#you").innerHTML = YOU.map((d, i) => `<article><div class="hero"><div class="big">${character(d, NEUTRE, { label: d.nom, vb: "-80 -168 160 180" })}</div><div><h3>${d.nom}</h3><p>${d.txt}</p></div></div><div class="nine">` +
+    NINE.map(k => { const e = pick(k); return `<figure>${character(d, e[2], { label: d.nom + ", " + e[0], vb: "-84 -200 168 212" })}<figcaption>${e[0]}<small>« ${e[1]} »</small></figcaption></figure>`; }).join("") + "</div></article>").join("");
+})();
+</script>
+</body>
+</html>
