@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IF Paris · Un module, trois écritures</title>
+<title>IF Paris · Un module, quatre écritures</title>
 <link rel="stylesheet" href="assets/base.css">
 <style>
 :root{--pad:clamp(18px,3.4vw,52px)}
@@ -28,7 +28,7 @@ header img{width:118px}
 .door .go{position:absolute;top:clamp(12px,1.6vw,24px);right:clamp(14px,1.8vw,28px);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;transition:transform .5s var(--ease),background .3s,color .3s}
 .door:hover .go{transform:rotate(-45deg)}
 .door .go svg{width:18px;height:18px}
-.door h2{font-size:clamp(34px,4.4vw,74px);line-height:.92;margin-bottom:10px}
+.door h2{font-size:clamp(30px,3.3vw,58px);line-height:.92;margin-bottom:10px}
 .door p{font-size:clamp(14.5px,1.1vw,17px);line-height:1.45;max-width:34ch}
 .scene{position:absolute;inset:0;z-index:-1;pointer-events:none}
 
@@ -86,6 +86,16 @@ header img{width:118px}
 .d3 .cast{transition:transform .9s var(--ease)}
 .d3:hover .cast{transform:translateX(-4%)}
 
+/* 04 Le monde clair */
+.d4{background:linear-gradient(#CBE8F0,#F7FCFD 70%);color:#14323B;font-family:Verdana,Geneva,sans-serif}
+.d4 h2{font-family:Verdana,Geneva,sans-serif;font-weight:700;font-size:clamp(24px,2.5vw,42px);line-height:1.05;letter-spacing:-.02em;font-variation-settings:normal}
+.d4 h2 em{font-style:normal;color:#5E2AA7;font-variation-settings:normal}
+.d4 p{color:#14323B}
+.d4 .n,.d4 .go{color:#2C6474}
+.d4:hover .go{background:#5E2AA7;color:#fff;border-color:#5E2AA7}
+.d4 .shade{background:linear-gradient(transparent,rgba(255,255,255,.94) 58%)}
+.door:nth-child(4){animation-delay:.24s}
+
 footer{padding:0 var(--pad) 18px;font-size:12.5px;color:#6f8389;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 @media (max-width:860px){
@@ -105,8 +115,8 @@ footer{padding:0 var(--pad) 18px;font-size:12.5px;color:#6f8389;display:flex;jus
 </header>
 
 <section class="intro">
-  <h1>Un module, <em>trois écritures.</em></h1>
-  <p>Le même contenu, celui d’<b>Isabelle Grouffal</b> pour ouvrir le module 2 : son mot d’accueil, les deux objectifs, le plan en six étapes. Mis en scène de trois manières, de la plus sage à la plus libre.</p>
+  <h1>Un module, <em>quatre écritures.</em></h1>
+  <p>Le même contenu, celui d’<b>Isabelle Grouffal</b> pour ouvrir le module 2 : son mot d’accueil, les deux objectifs, le plan en six étapes. Mis en scène de quatre manières, de la plus sage à la plus libre.</p>
 </section>
 
 <main class="doors">
@@ -148,8 +158,31 @@ footer{padding:0 var(--pad) 18px;font-size:12.5px;color:#6f8389;display:flex;jus
     <h2>La <em>boîte noire</em></h2>
     <p>On entre dans la tête. Un monde habité, six lieux à traverser, et les gestes mentaux en personne.</p>
   </a>
+
+  <a class="door d3 d4" href="lumiere/index.html">
+    <div class="scene">
+      <svg class="land" viewBox="0 0 600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g fill="#FFF6DF"><circle class="tw" cx="80" cy="90" r="3"/><circle class="tw" cx="210" cy="50" r="2"/><circle class="tw" cx="340" cy="120" r="3"/><circle class="tw" cx="470" cy="60" r="2.4"/><circle class="tw" cx="540" cy="170" r="3"/><circle class="tw" cx="140" cy="200" r="2"/></g>
+        <path d="M0,330 C100,230 220,230 300,300 C380,370 500,250 600,320 V600 H0Z" fill="#C3E3EB"/>
+        <path d="M0,400 C120,330 240,340 330,390 C420,440 520,360 600,400 V600 H0Z" fill="#9FD6E2"/>
+        <g fill="none" stroke="#448A9C" stroke-width="5" stroke-linecap="round"><path d="M470,380 V290 M470,330 l-30,-34 M470,312 l28,-36"/></g>
+        <g fill="#FFBD41"><circle class="tw" cx="470" cy="286" r="6"/><circle class="tw" cx="438" cy="294" r="5"/><circle class="tw" cx="500" cy="274" r="5"/></g>
+        <g class="cast">
+          <g transform="translate(180 420)"><g class="hop"><path d="M-40,-10 C-48,-62 -30,-106 0,-106 C30,-106 48,-62 40,-10 C38,2 -38,2 -40,-10Z" fill="#FFBD41"/><g class="lid"><circle cx="-12" cy="-66" r="11.5" fill="#fff"/><circle cx="16" cy="-66" r="11.5" fill="#fff"/><circle cx="-9" cy="-66" r="5.5" fill="#14323B"/><circle cx="19" cy="-66" r="5.5" fill="#14323B"/></g><path d="M-7,-42 Q3,-32 13,-42" fill="none" stroke="#14323B" stroke-width="4" stroke-linecap="round"/></g></g>
+          <g transform="translate(300 440) scale(.8)"><g class="hop b"><path d="M-40,-10 C-48,-62 -30,-106 0,-106 C30,-106 48,-62 40,-10 C38,2 -38,2 -40,-10Z" fill="#5BB4CA"/><g class="lid"><circle cx="2" cy="-66" r="19" fill="#fff"/><circle cx="6" cy="-66" r="9" fill="#14323B"/></g><path d="M-7,-36 Q3,-28 13,-36" fill="none" stroke="#14323B" stroke-width="4" stroke-linecap="round"/></g></g>
+          <g transform="translate(396 426) scale(.66)"><g class="hop"><path d="M-40,-10 C-48,-62 -30,-106 0,-106 C30,-106 48,-62 40,-10 C38,2 -38,2 -40,-10Z" fill="#B894EA"/><g class="lid"><circle cx="-12" cy="-66" r="11.5" fill="#fff"/><circle cx="16" cy="-66" r="11.5" fill="#fff"/><circle cx="-9" cy="-66" r="5.5" fill="#14323B"/><circle cx="19" cy="-66" r="5.5" fill="#14323B"/></g><ellipse cx="3" cy="-38" rx="7" ry="8" fill="#14323B"/></g></g>
+        </g>
+        <path d="M0,440 C150,410 300,410 450,440 S600,450 600,440 V600 H0Z" fill="#5DCEAF"/>
+      </svg>
+      <div class="shade"></div>
+    </div>
+    <span class="n">04 · Le monde clair</span>
+    <span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+    <h2>En <em>plein jour</em></h2>
+    <p>Le même monde, plus lumineux : textes agrandis, police Verdana, charte de couleurs IF Paris.</p>
+  </a>
 </main>
 
-<footer><span>Contenu : IF Paris, Isabelle Grouffal. Maquette de démonstration.</span><span>Trois versions, un seul fichier de contenu.</span></footer>
+<footer><span>Contenu : IF Paris, Isabelle Grouffal. Maquette de démonstration.</span><span>Quatre versions, un seul fichier de contenu.</span></footer>
 </body>
 </html>
