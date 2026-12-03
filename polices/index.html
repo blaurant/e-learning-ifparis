@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planche des polices — IF Paris</title>
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+/* Trois polices libres (SIL Open Font License), embarquées dans le site */
+@font-face{font-family:"Lexend";src:url("../assets/fonts/lexend-300-800.woff2") format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Atkinson";src:url("../assets/fonts/atkinson-hyperlegible-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson";src:url("../assets/fonts/atkinson-hyperlegible-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Andika";src:url("../assets/fonts/andika-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Andika";src:url("../assets/fonts/andika-700.woff2") format("woff2");font-weight:700;font-display:swap}
+
+:root{--night:#071d24;--glow:#ffd9a0;--orange:#ffa536;--pad:clamp(18px,4vw,64px);--ui:"Atkinson",Verdana,sans-serif}
+body{background:linear-gradient(#0a2530,#0f3a47 60%,#123f4c);background-attachment:fixed;color:#d9e6e4;font-family:var(--ui);font-size:18px;line-height:1.6}
+em{font-style:normal;color:var(--glow)}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad)}
+header.top img{width:104px;filter:brightness(0) invert(1);opacity:.92}
+.chip{padding:9px 16px;border-radius:99px;border:1.5px solid rgba(255,217,160,.5);color:var(--glow);font-weight:700;font-size:15px;text-decoration:none}
+.chip:hover{background:var(--glow);color:var(--night)}
+section{padding:clamp(26px,4.4vw,64px) var(--pad)}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--glow)}
+h1{font-family:"Lexend",sans-serif;font-weight:500;font-size:clamp(38px,5.4vw,80px);line-height:1.05;letter-spacing:-.02em;color:#fff;margin:12px 0 18px;text-wrap:balance}
+.sec{font-family:"Lexend",sans-serif;font-weight:500;font-size:clamp(28px,3.2vw,46px);line-height:1.1;letter-spacing:-.015em;color:#fff;margin:10px 0 12px;text-wrap:balance}
+.lead{max-width:64ch;font-size:clamp(18px,1.45vw,21px)}
+
+/* Les titres côte à côte */
+.titles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:26px}
+.tcard{padding:clamp(18px,2.2vw,32px);border-radius:26px;background:rgba(7,29,36,.5);border:1px solid rgba(255,217,160,.2)}
+.tcard .tag{display:flex;align-items:center;gap:10px;font-size:15px;color:#a9c4c4;margin-bottom:18px}
+.tcard .tag b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--orange);color:var(--night);font-size:16px}
+.tcard .tag strong{color:#fff}
+.tcard .t1{font-family:var(--t);font-weight:var(--tw);font-size:clamp(30px,3.4vw,52px);line-height:1.06;letter-spacing:var(--ts);color:#fff}
+.tcard .t2{font-family:var(--t);font-weight:var(--tw);font-size:clamp(22px,2.1vw,30px);line-height:1.15;letter-spacing:var(--ts);color:#fff;margin-top:18px}
+.tcard .t3{font-family:var(--t);font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--glow);margin-top:18px}
+.tcard .t4{font-family:var(--t);font-weight:var(--tw);font-size:20px;color:var(--glow);margin-top:10px}
+
+/* Une combinaison, appliquée à une scène */
+.combo{margin-top:22px;border-radius:30px;overflow:hidden;border:1px solid rgba(255,217,160,.2);background:rgba(7,29,36,.5)}
+.combo>header{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;padding:clamp(18px,2vw,28px) clamp(18px,2.4vw,34px)}
+.combo>header b{grid-row:span 2;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--orange);color:var(--night);font-family:"Lexend",sans-serif;font-size:24px}
+.combo>header h3{font-size:clamp(20px,1.9vw,26px);font-weight:700;color:#fff;line-height:1.2;margin:0}
+.combo>header h3 span{font-weight:400;color:var(--glow)}
+.combo>header p{color:#b9d0cf;font-size:16.5px;max-width:86ch}
+.scene{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,52px);padding:clamp(22px,3.4vw,54px) clamp(18px,3vw,48px) clamp(70px,8vw,110px);background:linear-gradient(#0a2530 0%,#0f3a47 55%,#1a5868 100%);font-family:var(--b);overflow:hidden}
+.scene::before,.scene::after{content:"";position:absolute;left:0;right:0;bottom:0;pointer-events:none;background-repeat:repeat-x;background-size:auto 100%}
+.scene::before{height:150px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1100' height='340' viewBox='0 0 1100 340'%3E%3Cpath d='M0,200 C100,110 230,100 330,180 C420,250 520,240 610,170 C720,90 850,100 930,180 C1000,250 1050,250 1100,200 V340 H0Z' fill='%2317505f'/%3E%3C/svg%3E")}
+.scene::after{height:56px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='200' viewBox='0 0 900 200' preserveAspectRatio='none'%3E%3Cpath d='M0,46 C150,14 300,14 450,46 S750,78 900,46 V200 H0Z' fill='%231f6577'/%3E%3C/svg%3E")}
+.scene>*{position:relative;z-index:1}
+.place{display:inline-flex;align-items:center;gap:10px;font-family:var(--t);font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--glow)}
+.place b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--orange);color:var(--night);font-size:15px;letter-spacing:0}
+.scene h4{font-family:var(--t);font-weight:var(--tw);font-size:clamp(30px,3.5vw,54px);line-height:1.08;letter-spacing:var(--ts);color:#fff;margin:14px 0 18px;text-wrap:balance}
+.scene blockquote{font-family:var(--b);font-weight:700;font-size:clamp(19px,1.7vw,24px);line-height:1.4;color:var(--glow);padding-left:18px;border-left:4px solid var(--orange);margin-bottom:16px}
+.scene p{font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:#e2ecea;max-width:52ch}
+.goals{display:grid;gap:10px;margin-top:18px}
+.goals li{display:flex;gap:14px;align-items:center;padding:13px 18px;border-radius:16px;background:rgba(255,217,160,.1);border:1px solid rgba(255,217,160,.3);font-family:var(--t);font-weight:var(--tw);font-size:clamp(17px,1.5vw,21px);line-height:1.25;color:#fff}
+.goals li::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--glow);box-shadow:0 0 0 5px rgba(255,217,160,.2)}
+.side{display:grid;gap:14px;align-content:start}
+.concepts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.concepts li{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,217,160,.25);font-size:15.5px;line-height:1.45;color:#e2ecea}
+.concepts b{display:block;font-family:var(--t);font-weight:var(--tw);font-size:20px;line-height:1.2;color:var(--glow);margin-bottom:5px}
+.test{padding:16px 18px;border-radius:16px;background:rgba(7,29,36,.55);border:1px dashed rgba(255,217,160,.35)}
+.test small{display:block;font-family:var(--ui);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#a9c4c4;margin-bottom:8px}
+.test span{display:block;font-size:clamp(22px,2vw,28px);line-height:1.35;color:#fff;letter-spacing:.02em}
+.test span.tt{font-family:var(--t);font-weight:var(--tw)}
+.combo>header h3 .reco{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:99px;background:var(--glow);color:var(--night);font-size:13px;font-weight:700;vertical-align:.2em}
+.combo>header h3 .reco.sys{background:transparent;color:var(--glow);border:1.5px solid var(--glow)}
+footer{padding:6px var(--pad) 50px;font-size:15px;color:#9dbcbc;max-width:calc(90ch + 2 * var(--pad))}
+footer p+p{margin-top:.6em}
+@media (max-width:900px){.titles,.scene{grid-template-columns:1fr}.concepts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="../index.html" aria-label="Retour à l’accueil"><img src="../assets/logo.svg" alt="IF Paris"></a>
+  <a class="chip" href="../index.html">← Les versions</a>
+</header>
+
+<section>
+  <p class="eyebrow">Planche de recherche · base version 3</p>
+  <h1>Trois <em>combinaisons</em> de polices</h1>
+  <p class="lead">Deux combinaisons de polices libres de droits (Lexend, Atkinson Hyperlegible, Andika) et une troisième avec Lucida et Verdana. Une police pour les titres, une pour le texte, et aucune italique. Chaque combinaison est montrée sur une scène de la version 3.</p>
+</section>
+
+<section>
+  <p class="eyebrow">1 · Les titres</p>
+  <h2 class="sec">Les mêmes titres, <em>trois voix</em></h2>
+  <div class="titles" id="titles"></div>
+</section>
+
+<section>
+  <p class="eyebrow">2 · En situation</p>
+  <h2 class="sec">Chaque combinaison <em>sur une scène</em></h2>
+  <p class="lead">Même contenu, mêmes tailles, mêmes couleurs : seules les polices changent.</p>
+  <div id="combos"></div>
+</section>
+
+<footer>
+  <p><strong>A et B</strong> : Lexend, Atkinson Hyperlegible et Andika sont sous licence SIL Open Font License. Elles sont libres d’usage, y compris commercial, et embarquées dans le site : le rendu est identique sur tous les appareils et dans un paquet SCORM.</p>
+  <p><strong>C</strong> : Lucida et Verdana ne sont pas libres de droits et ne peuvent pas être embarquées. Le navigateur utilise celles de l’appareil : Lucida Grande sur Mac, Lucida Sans sur Windows, et une police de remplacement là où elles manquent, ce qui peut arriver sur téléphone.</p>
+</footer>
+
+<script>
+(function () {
+  var COMBOS = [
+    { id: "A", titre: "Lexend", texte: "Atkinson Hyperlegible", t: '"Lexend",sans-serif', b: '"Atkinson",sans-serif', tw: 500, ts: "-.015em", reco: true,
+      ton: "Moderne et net", pourquoi: "Lexend donne des titres ronds, larges et calmes. Atkinson, dessinée pour qu’aucune lettre ne ressemble à une autre, porte le texte courant. Le contraste entre les deux est franc sans être voyant." },
+    { id: "B", titre: "Andika", texte: "Atkinson Hyperlegible", t: '"Andika",sans-serif', b: '"Atkinson",sans-serif', tw: 700, ts: "-.005em",
+      ton: "Chaleureux, proche de l’école", pourquoi: "Andika a été conçue pour les apprentis lecteurs : son « a » et son « g » sont ceux de l’écriture manuscrite. En titre, elle donne un ton plus doux et plus pédagogique ; le texte reste en Atkinson." },
+    { id: "C", titre: "Lucida", texte: "Verdana", t: '"Lucida Grande","Lucida Sans Unicode","Lucida Sans",Verdana,sans-serif', b: 'Verdana,Geneva,"DejaVu Sans",sans-serif', tw: 700, ts: "-.01em", systeme: true,
+      ton: "Les deux polices de votre note", pourquoi: "Lucida en titre, Verdana en texte : deux classiques très larges et très ouvertes, conçues pour l’écran. Attention, ce sont des polices du système : elles ne sont pas embarquées, donc le rendu dépend de l’appareil (voir en bas de page)." }
+  ];
+  var style = function (c) { return "--t:" + c.t + ";--b:" + c.b + ";--tw:" + c.tw + ";--ts:" + c.ts; };
+
+  document.getElementById("titles").innerHTML = COMBOS.map(function (c) {
+    return '<div class="tcard" style=\'' + style(c) + '\'><p class="tag"><b>' + c.id + "</b><span>Titres en <strong>" + c.titre + "</strong></span></p>" +
+      '<p class="t1">Voyage dans la <em>boîte noire</em></p><p class="t2">Les 4 concepts fondamentaux</p><p class="t3">La place des quatre concepts</p><p class="t4">L’évocation · Le projet</p></div>';
+  }).join("");
+
+  document.getElementById("combos").innerHTML = COMBOS.map(function (c) {
+    return '<article class="combo" style=\'' + style(c) + "'><header><b>" + c.id + "</b><h3>" + c.titre + " <span>pour les titres</span> + " + c.texte + " <span>pour le texte</span>" +
+      (c.reco ? '<span class="reco">Ma proposition</span>' : "") + (c.systeme ? '<span class="reco sys">Polices du système</span>' : "") + "</h3><p><strong>" + c.ton + ".</strong> " + c.pourquoi + "</p></header>" +
+      '<div class="scene"><div><p class="place"><b>1</b>La boîte noire</p><h4>Qu’est-ce que la <em>Gestion Mentale</em> ?</h4>' +
+      "<blockquote>La pédagogie des gestes mentaux, et non une manière de “gérer” son mental.</blockquote>" +
+      "<p>Tout geste est descriptible et peut donc être enseigné. Il s’agit d’aller voir ce qu’il se passe dans cette « boîte noire » qu’est le cerveau.</p>" +
+      '<ol class="goals"><li>Définir la Gestion Mentale dans le monde de l’accompagnement</li><li>Présenter ses fondements</li></ol></div>' +
+      '<div class="side"><ol class="concepts"><li><b>L’évocation</b>« Elle est le fondement même de la vie mentale. »</li><li><b>Les gestes mentaux</b>Attention, mémorisation, compréhension, réflexion, imagination créatrice.</li>' +
+      "<li><b>Les structures de sens</b>La Gestion Mentale est « aussi une pédagogie du sens ».</li><li><b>Le projet</b>« Toute activité mentale n’a de sens que si elle est investie par la personne. »</li></ol>" +
+      '<div class="test"><small>Lettres qui se ressemblent · titres</small><span class="tt">Il1 O0 rn m · b d p q · a g</span></div>' +
+      '<div class="test"><small>Lettres qui se ressemblent · texte</small><span>Il1 O0 rn m · b d p q · a g · é è ê ç œ</span></div></div></div></article>';
+  }).join("");
+})();
+</script>
+</body>
+</html>
